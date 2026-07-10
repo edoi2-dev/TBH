@@ -19,10 +19,6 @@
     from { opacity: 0; transform: translateY(22px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes goldPulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(174,134,38,0.5); }
-    60%       { opacity: 0.5; box-shadow: 0 0 0 7px rgba(174,134,38,0); }
-  }
   @keyframes scrollDrop {
     0%   { transform: scaleY(0); opacity: 0; transform-origin: top; }
     30%  { opacity: 1; }
@@ -135,9 +131,8 @@
 
 <!-- ===== FIXED NAV ===== -->
 <nav id="site-nav">
-  <a href="index.html" class="tbh-logo-mark" style="text-decoration:none;flex-shrink:0;position:relative;">
+  <a href="index.html" class="tbh-logo-mark" style="text-decoration:none;flex-shrink:0;">
     <img src="assets/tbh-long-cropped.png" alt="Tech Built Haven" style="height:40px;width:auto;display:block;">
-    <span style="width:8px;height:8px;border-radius:50%;background:#AE8626;position:absolute;top:-4px;right:-4px;display:block;animation:goldPulse 2.6s ease-in-out infinite;"></span>
   </a>
 
   <div id="desk-nav">
