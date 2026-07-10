@@ -119,9 +119,6 @@
   #mobile-menu.open { display: flex; }
 
   .tbh-logo-mark { display: flex; align-items: center; gap: 10px; }
-  .tbh-logo-mark svg { display: block; }
-  .tbh-logo-mark .word { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 22px; color: #F0EDE6; line-height: 1; }
-  .tbh-logo-mark .word span { color: #AE8626; }
 
   #contact-form-wrap { display: block; }
   #contact-form-wrap.hidden { display: none; }
@@ -139,13 +136,8 @@
 <!-- ===== FIXED NAV ===== -->
 <nav id="site-nav">
   <a href="index.html" class="tbh-logo-mark" style="text-decoration:none;flex-shrink:0;position:relative;">
-    <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
-      <polygon points="20,4 34,11 34,14 6,14 6,11" fill="#AE8626"></polygon>
-      <rect x="6" y="14" width="28" height="19" fill="none" stroke="#AE8626" stroke-width="1.4"></rect>
-      <text x="20" y="28" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#F0EDE6">TBH</text>
-    </svg>
-    <span class="word">Tech Built <span>Haven</span></span>
-    <span style="width:8px;height:8px;border-radius:50%;background:#AE8626;position:absolute;top:-4px;right:-10px;display:block;animation:goldPulse 2.6s ease-in-out infinite;"></span>
+    <img src="assets/tbh-long-cropped.png" alt="Tech Built Haven" style="height:40px;width:auto;display:block;">
+    <span style="width:8px;height:8px;border-radius:50%;background:#AE8626;position:absolute;top:-4px;right:-4px;display:block;animation:goldPulse 2.6s ease-in-out infinite;"></span>
   </a>
 
   <div id="desk-nav">
@@ -181,6 +173,7 @@
 <section id="home" style="min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;">
   <!-- Ken Burns background -->
   <div style="position:absolute;inset:-12%;animation:kenBurns 30s ease-in-out infinite;background:radial-gradient(ellipse 110% 80% at 72% 38%, rgba(174,134,38,0.11) 0%, transparent 55%), radial-gradient(circle at 12% 78%, rgba(174,134,38,0.05) 0%, transparent 38%), linear-gradient(148deg, #0d0d0d 0%, #1a1511 55%, #090909 100%);">
+    <div style="position:absolute;inset:0;background-image:url('assets/hero-entryway.jpg');background-size:cover;background-position:center 35%;opacity:0.5;mix-blend-mode:luminosity;"></div>
   </div>
   <!-- Dot grid -->
   <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(174,134,38,0.07) 1px, transparent 1px);background-size:46px 46px;"></div>
@@ -573,13 +566,8 @@
 
       <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;">
         <a href="index.html" style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
-          <svg width="72" height="72" viewBox="0 0 40 40">
-            <polygon points="20,4 34,11 34,14 6,14 6,11" fill="#AE8626"></polygon>
-            <rect x="6" y="14" width="28" height="19" fill="none" stroke="#AE8626" stroke-width="1.4"></rect>
-            <text x="20" y="28" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#F0EDE6">TBH</text>
-          </svg>
+          <img src="assets/tbh-footer-logo-cropped.png" alt="Tech Built Haven" style="height:111px;width:194px;display:block;">
         </a>
-        <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:20px;color:#F0EDE6;">Tech Built <span style="color:#AE8626;">Haven</span></div>
         <p style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.35);margin-top:12px;text-align:center;">St. George, Utah</p>
         <a href="tel:4356800727" data-footer-link style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.45);margin-top:6px;display:block;text-align:center;">(435) 680-0727</a>
       </div>
