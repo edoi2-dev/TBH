@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tech Built Haven — Smart Home Integration, St. George Utah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Expert AV, motorized shades, security, lighting control, and whole-home networking for Southern Utah homes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  @keyframes kenBurns {
+    0%   { transform: scale(1.08) translate(0px, 0px); }
+    40%  { transform: scale(1.13) translate(-12px, -6px); }
+    70%  { transform: scale(1.1) translate(9px, 5px); }
+    100% { transform: scale(1.08) translate(0px, 0px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes goldPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(174,134,38,0.5); }
+    60%       { opacity: 0.5; box-shadow: 0 0 0 7px rgba(174,134,38,0); }
+  }
+  @keyframes scrollDrop {
+    0%   { transform: scaleY(0); opacity: 0; transform-origin: top; }
+    30%  { opacity: 1; }
+    80%  { opacity: 0.6; }
+    100% { transform: scaleY(1); opacity: 0; transform-origin: top; }
+  }
+  @keyframes trustScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #0A0A0A; color: #F0EDE6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #AE8626; }
+  a { color: inherit; text-decoration: none; }
+
+  [data-hover-gold] { transition: color 0.2s ease; }
+  [data-hover-gold]:hover { color: #AE8626 !important; }
+
+  [data-svc-card] { transition: border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease; cursor: default; }
+  [data-svc-card]:hover { border-color: rgba(174,134,38,0.6) !important; background: rgba(174,134,38,0.03) !important; box-shadow: 0 0 40px rgba(174,134,38,0.06) !important; }
+  [data-svc-card]:hover [data-svc-line] { transform: scaleX(1) !important; }
+  [data-svc-line] { height: 1px; background: #AE8626; transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease; margin-top: 28px; }
+
+  [data-step] { transition: background 0.3s ease; }
+  [data-step]:hover { background: rgba(174,134,38,0.02) !important; }
+  [data-step]:hover [data-step-circle] { border-color: #AE8626 !important; background: rgba(174,134,38,0.08) !important; }
+  [data-step-circle] { transition: border-color 0.3s ease, background 0.3s ease; }
+
+  [data-partner-slot] { transition: border-color 0.3s ease, background 0.3s ease; }
+  [data-partner-slot]:hover { border-color: rgba(174,134,38,0.35) !important; background: rgba(174,134,38,0.02) !important; }
+  [data-partner-slot] img { transition: opacity 0.3s ease; }
+  [data-partner-slot]:hover img { opacity: 1 !important; }
+
+  [data-gold-btn] { transition: background 0.25s ease, color 0.25s ease; }
+  [data-gold-btn]:hover { background: #c49a2e !important; }
+  [data-outline-btn] { transition: border-color 0.25s ease, color 0.25s ease; }
+  [data-outline-btn]:hover { border-color: rgba(174,134,38,0.7) !important; color: #AE8626 !important; }
+
+  input, textarea, select {
+    background: rgba(255,255,255,0.02); border: 1px solid #232323; color: #F0EDE6;
+    font-family: 'Inter', sans-serif; font-size: 14px; padding: 14px 16px;
+    width: 100%; border-radius: 0; outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    -webkit-appearance: none; appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: #AE8626; box-shadow: 0 0 0 3px rgba(174,134,38,0.09);
+  }
+  input::placeholder, textarea::placeholder { color: rgba(240,237,230,0.22); }
+  select option { background: #181818; color: #F0EDE6; }
+  textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+  button[type=submit] { cursor: pointer; font-family: 'Inter', sans-serif; }
+
+  [data-pillar] { transition: border-color 0.3s ease; }
+  [data-pillar]:hover { border-left-color: rgba(174,134,38,0.5) !important; }
+
+  [data-footer-link] { transition: color 0.2s ease; }
+  [data-footer-link]:hover { color: #AE8626 !important; }
+
+  /* ===== nav (converted from dc template bindings) ===== */
+  #site-nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 20px; height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent; border-bottom: 1px solid transparent;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+  }
+  #site-nav.scrolled {
+    background: rgba(6,6,6,0.97);
+    border-bottom: 1px solid rgba(174,134,38,0.18);
+    box-shadow: 0 2px 48px rgba(0,0,0,0.55);
+  }
+  @media (min-width: 1100px) { #site-nav { padding: 0 48px; } }
+
+  #desk-nav { display: none; align-items: center; gap: 24px; flex-shrink: 0; }
+  @media (min-width: 1100px) { #desk-nav { display: flex; } }
+
+  #hamburger-btn {
+    display: flex; background: none; border: none; cursor: pointer;
+    padding: 8px; color: #F0EDE6; align-items: center; justify-content: center;
+  }
+  @media (min-width: 1100px) { #hamburger-btn { display: none; } }
+
+  #mobile-menu {
+    display: none;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 999;
+    background: #060606;
+    flex-direction: column; align-items: center; justify-content: center;
+  }
+  #mobile-menu.open { display: flex; }
+
+  .tbh-logo-mark { display: flex; align-items: center; gap: 10px; }
+  .tbh-logo-mark svg { display: block; }
+  .tbh-logo-mark .word { font-family: 'Bebas Neue', sans-serif; letter-spacing: 2px; font-size: 22px; color: #F0EDE6; line-height: 1; }
+  .tbh-logo-mark .word span { color: #AE8626; }
+
+  #contact-form-wrap { display: block; }
+  #contact-form-wrap.hidden { display: none; }
+  #contact-sent-wrap {
+    display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 80px 32px;
+    border: 1px solid rgba(174,134,38,0.2); gap: 16px; min-height: 360px;
+  }
+  #contact-sent-wrap.visible { display: flex; }
+</style>
+</head>
+<body>
+
+<!-- ===== FIXED NAV ===== -->
+<nav id="site-nav">
+  <a href="index.html" class="tbh-logo-mark" style="text-decoration:none;flex-shrink:0;position:relative;">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+      <polygon points="20,4 34,11 34,14 6,14 6,11" fill="#AE8626"></polygon>
+      <rect x="6" y="14" width="28" height="19" fill="none" stroke="#AE8626" stroke-width="1.4"></rect>
+      <text x="20" y="28" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#F0EDE6">TBH</text>
+    </svg>
+    <span class="word">Tech Built <span>Haven</span></span>
+    <span style="width:8px;height:8px;border-radius:50%;background:#AE8626;position:absolute;top:-4px;right:-10px;display:block;animation:goldPulse 2.6s ease-in-out infinite;"></span>
+  </a>
+
+  <div id="desk-nav">
+    <a href="#services" data-hover-gold style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.6);font-weight:400;">Services</a>
+    <a href="#about" data-hover-gold style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.6);font-weight:400;">About</a>
+    <a href="work.html" data-hover-gold style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.6);font-weight:400;">Work</a>
+    <a href="#contact" data-hover-gold style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.6);font-weight:400;">Contact</a>
+    <a href="#contact" data-gold-btn style="background:#AE8626;color:#0A0A0A;padding:10px 26px;font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">Free Estimate</a>
+  </div>
+
+  <button id="hamburger-btn" aria-label="Open menu">
+    <svg width="24" height="18" viewBox="0 0 24 18" fill="none">
+      <line x1="0" y1="1" x2="24" y2="1" stroke="#F0EDE6" stroke-width="1.5"></line>
+      <line x1="0" y1="9" x2="24" y2="9" stroke="#F0EDE6" stroke-width="1.5"></line>
+      <line x1="0" y1="17" x2="24" y2="17" stroke="#F0EDE6" stroke-width="1.5"></line>
+    </svg>
+  </button>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div id="mobile-menu">
+  <button id="mobile-close-btn" style="position:absolute;top:24px;right:20px;background:none;border:none;color:rgba(240,237,230,0.6);cursor:pointer;font-size:32px;line-height:1;font-weight:300;">×</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:36px;">
+    <a href="#services" class="mobile-link" style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:#F0EDE6;">Services</a>
+    <a href="#about" class="mobile-link" style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:#F0EDE6;">About</a>
+    <a href="work.html" class="mobile-link" style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:#F0EDE6;">Work</a>
+    <a href="#contact" class="mobile-link" style="font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:4px;color:#F0EDE6;">Contact</a>
+    <a href="#contact" class="mobile-link" data-gold-btn style="margin-top:12px;background:#AE8626;color:#0A0A0A;padding:14px 48px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">Free Estimate</a>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="home" style="min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;">
+  <!-- Ken Burns background -->
+  <div style="position:absolute;inset:-12%;animation:kenBurns 30s ease-in-out infinite;background:radial-gradient(ellipse 110% 80% at 72% 38%, rgba(174,134,38,0.11) 0%, transparent 55%), radial-gradient(circle at 12% 78%, rgba(174,134,38,0.05) 0%, transparent 38%), linear-gradient(148deg, #0d0d0d 0%, #1a1511 55%, #090909 100%);">
+  </div>
+  <!-- Dot grid -->
+  <div style="position:absolute;inset:0;background-image:radial-gradient(circle, rgba(174,134,38,0.07) 1px, transparent 1px);background-size:46px 46px;"></div>
+  <!-- Depth overlays -->
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.2) 45%, rgba(0,0,0,0.85) 100%);"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to right, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.15) 55%, transparent 100%);"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:72px clamp(20px,4vw,48px) 80px;width:100%;">
+    <div style="animation:fadeUp 0.9s ease 0.1s both;">
+      <span style="display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;margin-bottom:30px;">
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+        St. George, Utah
+      </span>
+    </div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(68px,8.5vw,124px);line-height:0.9;letter-spacing:2px;margin-bottom:30px;max-width:11ch;animation:fadeUp 0.9s ease 0.22s both;">Your Home,<br>Intelligently<br>Connected.</h1>
+    <p style="font-size:clamp(15px,1.5vw,18px);font-weight:300;color:rgba(240,237,230,0.62);max-width:460px;line-height:1.75;margin-bottom:48px;animation:fadeUp 0.9s ease 0.38s both;">Expert AV, motorized shades, security, lighting control, and whole-home networking, crafted for the way you actually live.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;animation:fadeUp 0.9s ease 0.52s both;">
+      <a href="#contact" data-gold-btn style="background:#AE8626;color:#0A0A0A;padding:15px 40px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;display:inline-block;">Get a Free Estimate</a>
+      <a href="#services" data-outline-btn style="border:1px solid rgba(240,237,230,0.22);color:rgba(240,237,230,0.7);padding:15px 40px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:300;display:inline-block;">Our Services</a>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;">
+    <span style="font-size:9px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(240,237,230,0.3);">Scroll</span>
+    <div style="width:1px;height:52px;overflow:hidden;position:relative;">
+      <div style="position:absolute;top:0;left:0;width:1px;height:52px;background:linear-gradient(to bottom, #AE8626, transparent);animation:scrollDrop 2.2s ease 1.2s infinite;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST BAR ===== -->
+<div style="background:#0d0d0d;border-top:1px solid #181818;border-bottom:1px solid #181818;padding:18px 0;overflow:hidden;">
+  <div style="display:flex;align-items:center;white-space:nowrap;animation:trustScroll 22s linear infinite;">
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Licensed &amp; Insured</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">5-Star Rated</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Southern Utah Native</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Clean, Reliable Installs</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <a href="tel:4356800727" style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:#AE8626;font-weight:600;padding:0 36px;">(435) 680-0727</a>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <!-- duplicate for seamless loop -->
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Licensed &amp; Insured</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">5-Star Rated</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Southern Utah Native</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <span style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.45);padding:0 36px;">Clean, Reliable Installs</span>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+    <a href="tel:4356800727" style="font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;color:#AE8626;font-weight:600;padding:0 36px;">(435) 680-0727</a>
+    <span style="color:#AE8626;font-size:5px;">●</span>
+  </div>
+</div>
+
+<!-- ===== SERVICES ===== -->
+<section id="services" style="padding:100px 0;background:#0A0A0A;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div style="margin-bottom:64px;">
+      <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;display:flex;align-items:center;gap:12px;">
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+        What We Do
+      </span>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,76px);letter-spacing:2px;margin-top:14px;line-height:0.95;">Smart Home Services</h2>
+      <p style="font-size:15px;font-weight:300;color:rgba(240,237,230,0.5);margin-top:18px;max-width:460px;line-height:1.75;">From single-room upgrades to full custom builds, every system designed to work seamlessly together.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));background:#111;gap:1px;">
+
+      <!-- Home Theaters -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="2" y="7" width="36" height="23" rx="1" stroke="#AE8626" stroke-width="1.4"></rect>
+          <rect x="8" y="12" width="24" height="13" fill="rgba(174,134,38,0.08)" stroke="#AE8626" stroke-width="1"></rect>
+          <line x1="16" y1="30" x2="24" y2="30" stroke="#AE8626" stroke-width="1.4"></line>
+          <line x1="20" y1="30" x2="20" y2="34" stroke="#AE8626" stroke-width="1.4"></line>
+          <line x1="13" y1="34" x2="27" y2="34" stroke="#AE8626" stroke-width="1.4"></line>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Home Theaters</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">Immersive cinematic experiences with 4K projection, Dolby Atmos surround, and custom acoustic design built around your space.</p>
+        <div data-svc-line></div>
+      </div>
+
+      <!-- Distributed Audio -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="8" stroke="#AE8626" stroke-width="1.4"></circle>
+          <circle cx="20" cy="20" r="2.8" fill="#AE8626"></circle>
+          <path d="M11 11 Q3 20 11 29" stroke="#AE8626" stroke-width="1.4" fill="none"></path>
+          <path d="M29 11 Q37 20 29 29" stroke="#AE8626" stroke-width="1.4" fill="none"></path>
+          <path d="M7 7 Q-1 20 7 33" stroke="#AE8626" stroke-width="1" fill="none" opacity="0.3"></path>
+          <path d="M33 7 Q41 20 33 33" stroke="#AE8626" stroke-width="1" fill="none" opacity="0.3"></path>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Distributed Audio</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">Whole-home multi-room audio with perfect balance everywhere. Stream any source to any zone, music follows you through your home.</p>
+        <div data-svc-line></div>
+      </div>
+
+      <!-- Motorized Shades -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="4" width="32" height="32" rx="1" stroke="#AE8626" stroke-width="1.4"></rect>
+          <line x1="4" y1="10" x2="36" y2="10" stroke="#AE8626" stroke-width="2.5"></line>
+          <line x1="10" y1="10" x2="10" y2="36" stroke="#AE8626" stroke-width="1" opacity="0.28"></line>
+          <line x1="17" y1="10" x2="17" y2="29" stroke="#AE8626" stroke-width="1" opacity="0.5"></line>
+          <line x1="24" y1="10" x2="24" y2="22" stroke="#AE8626" stroke-width="1" opacity="0.72"></line>
+          <line x1="31" y1="10" x2="31" y2="16" stroke="#AE8626" stroke-width="1"></line>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Motorized Shades</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">Lutron-powered automated window treatments that respond to time of day, sunlight, and your preferences automatically.</p>
+        <div data-svc-line></div>
+      </div>
+
+      <!-- Lighting Control -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <path d="M20 4 L20 8" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M9 9 L12 12" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M4 20 L8 20" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M31 9 L28 12" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M36 20 L32 20" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <circle cx="20" cy="20" r="8" stroke="#AE8626" stroke-width="1.4" fill="rgba(174,134,38,0.07)"></circle>
+          <path d="M20 28 L20 32" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M16 31 L24 31" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Lighting Control</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">Scene-based lighting that sets the perfect mood for every moment. Lutron Caseta, RadioRA, and full HomeKit integration.</p>
+        <div data-svc-line></div>
+      </div>
+
+      <!-- Security -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <path d="M20 4 L34 9.5 L34 21 Q34 31 20 37 Q6 31 6 21 L6 9.5 Z" stroke="#AE8626" stroke-width="1.4" fill="rgba(174,134,38,0.06)"></path>
+          <circle cx="20" cy="21" r="5.5" stroke="#AE8626" stroke-width="1.4"></circle>
+          <circle cx="20" cy="21" r="2" fill="#AE8626"></circle>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Security &amp; Surveillance</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">4K cameras, smart doorbells, and integrated monitoring systems that protect your family and property around the clock.</p>
+        <div data-svc-line></div>
+      </div>
+
+      <!-- Network -->
+      <div data-svc-card style="background:#121212;padding:44px 36px 36px;border:1px solid transparent;display:flex;flex-direction:column;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="32" r="3.5" fill="#AE8626"></circle>
+          <path d="M13 25 Q20 19 27 25" stroke="#AE8626" stroke-width="1.5" fill="none" stroke-linecap="round"></path>
+          <path d="M8 19 Q20 10 32 19" stroke="#AE8626" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.65"></path>
+          <path d="M4 13 Q20 2 36 13" stroke="#AE8626" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.35"></path>
+        </svg>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;margin-top:22px;">Network &amp; WiFi</h3>
+        <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:12px;flex:1;">Enterprise-grade mesh networking with zero dead zones. The reliable backbone every smart home system depends on.</p>
+        <div data-svc-line></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section id="about" style="background:#0c0c0c;overflow:hidden;">
+  <div style="display:flex;flex-wrap:wrap;">
+
+    <!-- Left: photo + stat -->
+    <div style="flex:1 1 420px;position:relative;min-height:560px;background:#141414;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+      <div style="position:absolute;inset:0;background-image:url('assets/why-us-photo.jpg');background-size:cover;background-position:center;background-color:#141414;"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(155deg, rgba(10,10,10,0.35) 0%, rgba(10,10,10,0.15) 45%, rgba(10,10,10,0.55) 100%);"></div>
+      <!-- 100+ stat card -->
+      <div style="position:absolute;bottom:36px;left:36px;background:rgba(8,8,8,0.94);border:1px solid rgba(174,134,38,0.28);padding:24px 32px;backdrop-filter:blur(10px);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:60px;letter-spacing:2px;color:#AE8626;line-height:1;">100+</div>
+        <div style="font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(240,237,230,0.55);margin-top:5px;">Projects Completed</div>
+      </div>
+    </div>
+
+    <!-- Right: pillars -->
+    <div style="flex:1 1 420px;padding:80px clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center;gap:0;">
+      <div style="margin-bottom:44px;">
+        <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;display:flex;align-items:center;gap:12px;">
+          <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+          Why TBH
+        </span>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,4.5vw,62px);letter-spacing:2px;margin-top:14px;line-height:1.0;">Built Different.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div data-pillar style="padding:24px 0 24px 24px;border-left:1px solid rgba(174,134,38,0.18);margin-bottom:4px;">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:#AE8626;letter-spacing:1px;flex-shrink:0;margin-top:2px;">01</span>
+            <div>
+              <h4 style="font-size:15px;font-weight:600;letter-spacing:0.3px;margin-bottom:8px;">Seamless Integration</h4>
+              <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.7;">Every system talks to every other. Lights, shades, audio, and security work as one unified experience.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-pillar style="padding:24px 0 24px 24px;border-left:1px solid rgba(174,134,38,0.18);margin-bottom:4px;">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:#AE8626;letter-spacing:1px;flex-shrink:0;margin-top:2px;">02</span>
+            <div>
+              <h4 style="font-size:15px;font-weight:600;letter-spacing:0.3px;margin-bottom:8px;">Designed Around You</h4>
+              <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.7;">No two homes are the same. We build custom solutions around your lifestyle, not off-the-shelf packages.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-pillar style="padding:24px 0 24px 24px;border-left:1px solid rgba(174,134,38,0.18);margin-bottom:4px;">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:#AE8626;letter-spacing:1px;flex-shrink:0;margin-top:2px;">03</span>
+            <div>
+              <h4 style="font-size:15px;font-weight:600;letter-spacing:0.3px;margin-bottom:8px;">Professional Installation</h4>
+              <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.7;">Clean runs, hidden hardware, zero visible mess. We treat your home with the respect it deserves.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-pillar style="padding:24px 0 24px 24px;border-left:1px solid rgba(174,134,38,0.18);">
+          <div style="display:flex;align-items:flex-start;gap:20px;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:13px;color:#AE8626;letter-spacing:1px;flex-shrink:0;margin-top:2px;">04</span>
+            <div>
+              <h4 style="font-size:15px;font-weight:600;letter-spacing:0.3px;margin-bottom:8px;">Southern Utah Expertise</h4>
+              <p style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.7;">We're local. We know the builders, the climate, and the community. You'll always reach a real person.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section style="padding:100px 0;background:#0A0A0A;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div style="text-align:center;margin-bottom:72px;">
+      <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;display:flex;align-items:center;justify-content:center;gap:12px;">
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+        How It Works
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+      </span>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5.5vw,76px);letter-spacing:2px;margin-top:14px;">The Process</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:1px;background:#111;">
+
+      <div data-step style="background:#121212;padding:48px 32px;">
+        <div data-step-circle style="width:52px;height:52px;border-radius:50%;border:1px solid #252525;display:flex;align-items:center;justify-content:center;margin-bottom:28px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#AE8626;">01</span>
+        </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1.5px;margin-bottom:14px;">Consultation</h3>
+        <p style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.48);line-height:1.75;">We sit down with you, on-site or virtually, to understand your home, your goals, and your wishlist.</p>
+      </div>
+
+      <div data-step style="background:#121212;padding:48px 32px;">
+        <div data-step-circle style="width:52px;height:52px;border-radius:50%;border:1px solid #252525;display:flex;align-items:center;justify-content:center;margin-bottom:28px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#AE8626;">02</span>
+        </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1.5px;margin-bottom:14px;">Custom Design</h3>
+        <p style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.48);line-height:1.75;">We engineer a tailored system plan: equipment selection, layout, integration, and a full detailed proposal.</p>
+      </div>
+
+      <div data-step style="background:#121212;padding:48px 32px;">
+        <div data-step-circle style="width:52px;height:52px;border-radius:50%;border:1px solid #252525;display:flex;align-items:center;justify-content:center;margin-bottom:28px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#AE8626;">03</span>
+        </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1.5px;margin-bottom:14px;">Installation</h3>
+        <p style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.48);line-height:1.75;">Our team installs with precision and care, clean, on-schedule, and respectful of your space throughout.</p>
+      </div>
+
+      <div data-step style="background:#121212;padding:48px 32px;">
+        <div data-step-circle style="width:52px;height:52px;border-radius:50%;border:1px solid #252525;display:flex;align-items:center;justify-content:center;margin-bottom:28px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#AE8626;">04</span>
+        </div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1.5px;margin-bottom:14px;">Walkthrough &amp; Support</h3>
+        <p style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.48);line-height:1.75;">We walk you through everything, make sure you love it, and stay available long after the job is done.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUSTED PARTNERS ===== -->
+<section style="padding:80px 0;background:#0d0d0d;border-top:1px solid #151515;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div style="text-align:center;margin-bottom:52px;">
+      <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;display:flex;align-items:center;justify-content:center;gap:12px;">
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+        Trusted Partners
+        <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+      </span>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,4.5vw,58px);letter-spacing:2px;margin-top:14px;">Brands We Install</h2>
+
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1px;background:#111;">
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-lutron-cropped.png" alt="Lutron" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-control4-cropped.png" alt="Control4" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-epson-cropped.png" alt="Epson" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-truaudio-cropped.png" alt="TruAudio" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-vssl-cropped.png" alt="VSSL" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-alta-cropped.png" alt="Alta Labs" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-samsung-cropped.png" alt="Samsung" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+      <div data-partner-slot style="background:#0f0f0f;height:96px;display:flex;align-items:center;justify-content:center;border:1px solid transparent;padding:20px 28px;"><img src="assets/brand-sony-cropped.png" alt="Sony" style="max-width:100%;max-height:100%;object-fit:contain;opacity:0.75;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" style="padding:100px 0;background:#0A0A0A;border-top:1px solid #151515;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,96px);">
+
+      <!-- Left: info -->
+      <div style="flex:0 1 320px;">
+        <span style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#AE8626;display:flex;align-items:center;gap:12px;">
+          <span style="display:inline-block;width:24px;height:1px;background:#AE8626;"></span>
+          Get In Touch
+        </span>
+        <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5vw,68px);letter-spacing:2px;margin-top:14px;line-height:0.95;">Start Your<br>Project.</h2>
+        <p style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.52);line-height:1.75;margin-top:22px;">Tell us about your home and what you're looking for. We'll reach out within one business day.</p>
+
+        <div style="margin-top:48px;display:flex;flex-direction:column;gap:28px;">
+          <div>
+            <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:#AE8626;margin-bottom:8px;">Phone</div>
+            <a href="tel:4356800727" data-hover-gold style="font-size:17px;font-weight:300;color:#F0EDE6;">(435) 680-0727</a>
+          </div>
+          <div>
+            <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:#AE8626;margin-bottom:8px;">Service Area</div>
+            <div style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.6);line-height:1.8;">St. George · Washington · Hurricane<br>Ivins · Santa Clara · Southern Utah</div>
+          </div>
+          <div>
+            <div style="font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;color:#AE8626;margin-bottom:8px;">Hours</div>
+            <div style="font-size:13.5px;font-weight:300;color:rgba(240,237,230,0.6);">Monday – Friday, 8am – 6pm MST</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div style="flex:1;min-width:280px;">
+
+        <div id="contact-form-wrap">
+          <form id="contact-form">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;margin-bottom:10px;">
+              <input type="text" name="name" placeholder="Full Name *" required>
+              <input type="email" name="email" placeholder="Email Address *" required>
+            </div>
+            <div style="margin-bottom:10px;">
+              <input type="tel" name="phone" placeholder="Phone Number">
+            </div>
+            <div style="margin-bottom:10px;position:relative;">
+              <select name="interest" style="padding-right:40px;">
+                <option value="">Area of Interest</option>
+                <option value="theater">Home Theater</option>
+                <option value="audio">Distributed Audio</option>
+                <option value="shades">Motorized Shades</option>
+                <option value="lighting">Lighting Control</option>
+                <option value="security">Security &amp; Surveillance</option>
+                <option value="network">Network &amp; WiFi</option>
+                <option value="multiple">Multiple Systems</option>
+                <option value="full">Full Smart Home</option>
+              </select>
+              <svg style="position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1L6 7L11 1" stroke="#AE8626" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            </div>
+            <div style="margin-bottom:22px;">
+              <textarea name="description" placeholder="Tell us about your project: home size, timeline, what you're envisioning..."></textarea>
+            </div>
+            <button type="submit" data-gold-btn style="background:#AE8626;color:#0A0A0A;padding:16px 0;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;border:none;width:100%;">Send Inquiry →</button>
+          </form>
+        </div>
+
+        <div id="contact-sent-wrap">
+          <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+            <circle cx="26" cy="26" r="24" stroke="#AE8626" stroke-width="1.5"></circle>
+            <path d="M15 26 L23 34 L37 18" stroke="#AE8626" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:2px;margin-top:8px;">Message Sent!</h3>
+          <p style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.52);max-width:300px;line-height:1.7;">We'll be in touch within one business day. For urgent needs, call us at (435) 680-0727.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:#060606;border-top:1px solid #141414;padding:64px 0 36px;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px);">
+    <div style="display:flex;flex-wrap:wrap;gap:48px;justify-content:space-between;margin-bottom:56px;">
+
+      <div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;">
+        <a href="index.html" style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <svg width="72" height="72" viewBox="0 0 40 40">
+            <polygon points="20,4 34,11 34,14 6,14 6,11" fill="#AE8626"></polygon>
+            <rect x="6" y="14" width="28" height="19" fill="none" stroke="#AE8626" stroke-width="1.4"></rect>
+            <text x="20" y="28" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="13" fill="#F0EDE6">TBH</text>
+          </svg>
+        </a>
+        <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;font-size:20px;color:#F0EDE6;">Tech Built <span style="color:#AE8626;">Haven</span></div>
+        <p style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.35);margin-top:12px;text-align:center;">St. George, Utah</p>
+        <a href="tel:4356800727" data-footer-link style="font-size:14px;font-weight:300;color:rgba(240,237,230,0.45);margin-top:6px;display:block;text-align:center;">(435) 680-0727</a>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:48px;">
+        <div>
+          <div style="font-size: 12.5px; letter-spacing: 2.5px; text-transform: uppercase; color: #AE8626; margin-bottom: 20px">Services</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Home Theaters</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Distributed Audio</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Motorized Shades</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Lighting Control</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Security &amp; Surveillance</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Network &amp; WiFi</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size: 12.5px; letter-spacing: 2.5px; text-transform: uppercase; color: #AE8626; margin-bottom: 20px">Company</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <a href="#about" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">About</a>
+            <a href="work.html" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Our Work</a>
+            <a href="#services" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Services</a>
+            <a href="#contact" data-footer-link style="font-size:13px;font-weight:300;color:rgba(240,237,230,0.45);">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid #141414;padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+      <p style="font-size:11px;color:rgba(240,237,230,0.22);letter-spacing:0.3px;">© 2024 Tech Built Haven LLC. All rights reserved.</p>
+      <p style="font-size:11px;color:rgba(240,237,230,0.18);letter-spacing:0.3px;">Licensed &amp; Insured · St. George, Utah</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var nav = document.getElementById('site-nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  var mobileMenu = document.getElementById('mobile-menu');
+  document.getElementById('hamburger-btn').addEventListener('click', function () {
+    mobileMenu.classList.toggle('open');
+  });
+  document.getElementById('mobile-close-btn').addEventListener('click', function () {
+    mobileMenu.classList.remove('open');
+  });
+  document.querySelectorAll('.mobile-link').forEach(function (link) {
+    link.addEventListener('click', function () { mobileMenu.classList.remove('open'); });
+  });
+
+  var formWrap = document.getElementById('contact-form-wrap');
+  var sentWrap = document.getElementById('contact-sent-wrap');
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    formWrap.classList.add('hidden');
+    sentWrap.classList.add('visible');
+  });
+</script>
+</body>
+</html>
